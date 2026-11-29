@@ -11,9 +11,9 @@ The project consists of the following components:
 
 ### Folder Structure
 
-    ├── load-balancer/
-    │ ├── main.go # Load balancer implementation
-    ├── backend1/
+    ├── loadbalancer/
+    │ ├── golb.go # Load balancer implementation
+    ├── backend/
     │ ├── backend.go # Backend server 1 implementation
     ├── backend2/
     │ ├── backend.go # Backend server 2 implementation
@@ -27,39 +27,23 @@ The project consists of the following components:
 - [Go](https://golang.org/doc/install) 1.18 or later
 - Basic knowledge of Go programming
 
-### Running the Backend Servers
+### Running the demo
 
-1. Navigate to the `backend1/` folder:
-    ```bash
-    cd backend1/
-    ```
-2. Start the first backend server:
-    ```bash
-    go run backend.go
-    ```
-3. Navigate to the `backend2/` folder:
-    ```bash
-    cd ../backend2/
-    ```
-4. Start the second backend server:
-    ```bash
-    go run backend.go
-    ```
+From the repository root, run each command in a separate terminal.
 
-### Running the Load Balancer
+```bash
+go run ./backend
+```
 
-1. Navigate to the `loadbalancer/` folder:
-    ```bash
-    cd ../loadbalancer/
-    ```
-2. Start the load balancer:
-    ```bash
-    go run golb.go
-    ```
-3. The load balancer will start listening on port 80. You can send requests to it using `curl` or a web browser:
-    ```bash
-    curl http://localhost/
-    ```
+```bash
+go run ./backend2
+```
+
+```bash
+go run ./loadbalancer
+```
+
+Send requests with `curl http://localhost/` to see the responding backend.
 
 ## Features
 
@@ -70,7 +54,7 @@ The project consists of the following components:
 ## Troubleshooting
 
 - **Connection Refused**: Ensure that both backend servers are running before starting the load balancer.
-- **Empty Reply from Server**: This could indicate that all backend servers are down or the load balancer is unable to forward the request. Check the logs for more information.
+- **502 Bad Gateway**: Forwarding to the selected backend failed. **503 Service Unavailable**: All backends are marked unhealthy. Check the backend processes and their `/hc` endpoints.
 
 ## Contributing
 
